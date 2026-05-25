@@ -8,9 +8,11 @@ spring:
       roles:
         - VIEWER
   datasource:
+    driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://localhost:5432/security_bank
     username: admin
     password: admin01
     hikari:
       connection-timeout: 20000
       maximum-pool-size: 5
+
