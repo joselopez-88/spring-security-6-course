@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: security01
+  security:
+    user:
+      name: admin
+      password: 123456
+      roles:
+        - VIEWER
