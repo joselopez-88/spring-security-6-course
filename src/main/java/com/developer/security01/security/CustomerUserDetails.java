@@ -11,12 +11,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-
+ 
 @Service
 @Transactional
 @RequiredArgsConstructor
 public class CustomerUserDetails implements UserDetailsService {
 
+  
     private final CustomerRepository customerRepository;
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
@@ -26,4 +27,5 @@ public class CustomerUserDetails implements UserDetailsService {
             return new User(customer.getEmail(), customer.getPassword(), authorities);
         }).orElseThrow(() -> new UsernameNotFoundException("User not found."));
     }
+  
 }

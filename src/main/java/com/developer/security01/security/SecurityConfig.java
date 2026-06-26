@@ -1,6 +1,8 @@
 package com.developer.security01.security;
 
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -21,10 +23,10 @@ import javax.sql.DataSource;
 
 @Configuration
 @EnableWebSecurity
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class SecurityConfig {
 
-    private CustomerUserDetails customerUserDetails;
+    private final CustomerUserDetails customerUserDetails;
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
@@ -57,14 +59,17 @@ public class SecurityConfig {
       return new JdbcUserDetailsManager(dataSource);
     }
     */
-    /*
+
     @Bean
     PasswordEncoder passwordEncoder(){
         return NoOpPasswordEncoder.getInstance();
     }
-    */
+
+    /*
     @Bean
     PasswordEncoder passwordEncoder(){
         return new BCryptPasswordEncoder();
     }
+    */
+
 }
